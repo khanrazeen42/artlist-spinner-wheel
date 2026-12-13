@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Side Hustle Spinner</title>
+    <meta
+      name="description"
+      content="Arcade-style vertical spinner that picks your next side hustle."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <main class="stage">
+      <header class="brand" id="brand">
+        <h1 class="brand-title">SIDE HUSTLE<br />SPINNER</h1>
+      </header>
+
+      <section class="machine" aria-label="Spinner">
+        <div class="reel-window">
+          <div class="pointer pointer-left" aria-hidden="true"></div>
+          <div class="pointer pointer-right" aria-hidden="true"></div>
+          <div class="reel-fade reel-fade-top" aria-hidden="true"></div>
+          <div class="reel-fade reel-fade-bottom" aria-hidden="true"></div>
+          <div class="reel" id="reel" role="list"></div>
+        </div>
+
+        <button type="button" class="spin-btn" id="spinBtn">
+          <span class="spin-btn-glow" aria-hidden="true"></span>
+          <span class="spin-btn-label">SPIN</span>
+        </button>
+      </section>
+    </main>
+
+    <div class="popup" id="resultPopup" hidden>
+      <button type="button" class="popup-card" id="popupClose" aria-label="Close result">
+        <span class="popup-name" id="popupName"></span>
+      </button>
+    </div>
+
+    <div class="settings" id="settings">
+      <button
+        type="button"
+        class="settings-tab"
+        id="settingsTab"
+        aria-expanded="false"
+        aria-controls="settingsPanel"
+      >
+        Settings
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden>
+        <label class="settings-field">
+          <span class="settings-label">Category</span>
+          <select id="categorySelect">
+            <option value="side-hustles">Side Hustles</option>
+            <option value="expensive-items">Expensive Items</option>
+          </select>
+        </label>
+        <label class="settings-field" id="landingField">
+          <span class="settings-label">Land On</span>
+          <select id="landingSelect">
+            <option value="AI Roblox Videos">AI Roblox</option>
+            <option value="Coloring Books">Coloring Books</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
