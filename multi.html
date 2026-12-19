@@ -14,8 +14,14 @@
       href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
     <script>
+      (function () {
+        var path = location.pathname;
+        if (!path.endsWith("/") && !/\.html?$/i.test(path)) {
+          location.replace(path + "/" + location.search + location.hash);
+        }
+      })();
       const savedTheme = localStorage.getItem("spinner-theme");
       if (savedTheme === "light" || savedTheme === "blue" || savedTheme === "red") {
         document.documentElement.setAttribute("data-theme", savedTheme);
@@ -51,12 +57,16 @@
       <div class="settings-panel" id="settingsPanel" hidden>
         <label class="settings-field">
           <span class="settings-label">Category</span>
-          <select id="categorySelect">
+          <select
+            id="categorySelect"
+            onchange="if (this.value !== 'multi-spinner') location.href = './index.html?category=' + encodeURIComponent(this.value)"
+          >
             <option value="side-hustles">Side Hustles</option>
             <option value="expensive-items">Expensive Items</option>
             <option value="multi-spinner" selected>Multi Spinner</option>
           </select>
         </label>
+        <a class="settings-link" href="./index.html">Back to Side Hustle Spinner</a>
       </div>
     </div>
 
@@ -67,7 +77,7 @@
       <button type="button" class="palette-swatch palette-red" data-theme-option="red" aria-label="Red palette"></button>
     </div>
 
-    <script src="theme.js"></script>
-    <script src="multi.js"></script>
+    <script src="./theme.js?v=5"></script>
+    <script src="./multi.js?v=5"></script>
   </body>
 </html>

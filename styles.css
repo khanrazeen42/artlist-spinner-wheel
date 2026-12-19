@@ -440,6 +440,31 @@ body {
   cursor: not-allowed;
 }
 
+.settings-link {
+  display: block;
+  text-align: center;
+  color: var(--neon-cyan);
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.settings-link:hover {
+  color: #fff;
+}
+
+html.light .settings-link,
+html[data-theme="light"] .settings-link {
+  color: #3f3f3f;
+}
+
+html[data-theme="blue"] .settings-link,
+html[data-theme="red"] .settings-link {
+  color: #ffffff;
+}
+
 .multi-page .stage {
   gap: 0.75rem;
   justify-content: center;

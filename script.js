@@ -151,9 +151,19 @@
     return landingSelect.value;
   }
 
+  function siteUrl(file) {
+    const path = window.location.pathname;
+    const dir = path.endsWith("/")
+      ? path
+      : /\.html?$/i.test(path)
+        ? path.replace(/\/[^/]*$/, "/")
+        : path + "/";
+    return dir + file;
+  }
+
   function applySettings() {
     if (categorySelect.value === "multi-spinner") {
-      window.location.href = "multi.html";
+      window.location.href = siteUrl("multi.html");
       return;
     }
 
