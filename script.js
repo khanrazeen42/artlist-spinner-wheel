@@ -152,6 +152,11 @@
   }
 
   function applySettings() {
+    if (categorySelect.value === "multi-spinner") {
+      window.location.href = "multi.html";
+      return;
+    }
+
     const category = CATEGORIES[categorySelect.value];
     currentItems = category.items;
     currentWinner = getWinner();
@@ -275,6 +280,13 @@
     const open = settings.classList.toggle("open");
     settingsPanel.hidden = !open;
     settingsTab.setAttribute("aria-expanded", String(open));
+  }
+
+  const requestedCategory = new URLSearchParams(window.location.search).get(
+    "category"
+  );
+  if (requestedCategory && CATEGORIES[requestedCategory]) {
+    categorySelect.value = requestedCategory;
   }
 
   applySettings();

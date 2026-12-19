@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi Spinner</title>
+    <meta
+      name="description"
+      content="Arcade-style multi spinner challenge."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      const savedTheme = localStorage.getItem("spinner-theme");
+      if (savedTheme === "light" || savedTheme === "blue" || savedTheme === "red") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        if (savedTheme === "light") document.documentElement.classList.add("light");
+      }
+    </script>
+  </head>
+  <body class="multi-page">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <main class="stage multi-stage">
+      <section class="machine multi-machine" aria-label="Multi spinner">
+        <div class="multi-stack" id="multiStack"></div>
+
+        <button type="button" class="spin-btn" id="spinBtn">
+          <span class="spin-btn-glow" aria-hidden="true"></span>
+          <span class="spin-btn-label">SPIN</span>
+        </button>
+      </section>
+    </main>
+
+    <div class="settings" id="settings">
+      <button
+        type="button"
+        class="settings-tab"
+        id="settingsTab"
+        aria-expanded="false"
+        aria-controls="settingsPanel"
+      >
+        Settings
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden>
+        <label class="settings-field">
+          <span class="settings-label">Category</span>
+          <select id="categorySelect">
+            <option value="side-hustles">Side Hustles</option>
+            <option value="expensive-items">Expensive Items</option>
+            <option value="multi-spinner" selected>Multi Spinner</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="palette-picker" role="group" aria-label="Color palettes">
+      <button type="button" class="palette-swatch palette-dark" data-theme-option="dark" aria-label="Dark palette"></button>
+      <button type="button" class="palette-swatch palette-light" data-theme-option="light" aria-label="Light palette"></button>
+      <button type="button" class="palette-swatch palette-blue" data-theme-option="blue" aria-label="Blue palette"></button>
+      <button type="button" class="palette-swatch palette-red" data-theme-option="red" aria-label="Red palette"></button>
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="multi.js"></script>
+  </body>
+</html>

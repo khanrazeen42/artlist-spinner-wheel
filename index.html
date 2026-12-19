@@ -15,6 +15,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      const savedTheme = localStorage.getItem("spinner-theme");
+      if (savedTheme === "light" || savedTheme === "blue" || savedTheme === "red") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        if (savedTheme === "light") document.documentElement.classList.add("light");
+      }
+    </script>
   </head>
   <body>
     <div class="bg-grid" aria-hidden="true"></div>
@@ -63,6 +70,7 @@
           <select id="categorySelect">
             <option value="side-hustles">Side Hustles</option>
             <option value="expensive-items">Expensive Items</option>
+            <option value="multi-spinner">Multi Spinner</option>
           </select>
         </label>
         <label class="settings-field" id="landingField">
@@ -75,6 +83,14 @@
       </div>
     </div>
 
+    <div class="palette-picker" role="group" aria-label="Color palettes">
+      <button type="button" class="palette-swatch palette-dark" data-theme-option="dark" aria-label="Dark palette"></button>
+      <button type="button" class="palette-swatch palette-light" data-theme-option="light" aria-label="Light palette"></button>
+      <button type="button" class="palette-swatch palette-blue" data-theme-option="blue" aria-label="Blue palette"></button>
+      <button type="button" class="palette-swatch palette-red" data-theme-option="red" aria-label="Red palette"></button>
+    </div>
+
+    <script src="theme.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
