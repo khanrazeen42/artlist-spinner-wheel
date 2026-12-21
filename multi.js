@@ -276,10 +276,12 @@
   function spinOne(spinner, reel) {
     return new Promise((resolve) => {
       let lastTickIndex = -1;
-      const startY = centerOffsetForIndex(reel, winnerIndexInLoop(spinner, 0));
-      const endY = centerOffsetForIndex(reel, winnerIndexInLoop(spinner, LOOPS));
 
       revealReel(reel);
+      void reel.offsetHeight;
+
+      const startY = centerOffsetForIndex(reel, winnerIndexInLoop(spinner, 0));
+      const endY = centerOffsetForIndex(reel, winnerIndexInLoop(spinner, LOOPS));
 
       setReelY(reel, startY);
       void reel.offsetHeight;

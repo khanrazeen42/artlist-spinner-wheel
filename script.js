@@ -48,7 +48,7 @@
     parseFloat(
       getComputedStyle(document.documentElement).getPropertyValue("--item-h")
     ) || 72;
-  const VISIBLE = 5;
+  const VISIBLE = 3;
   const LOOPS = 6;
 
   const reel = document.getElementById("reel");
